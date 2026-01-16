@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Smartphone, Megaphone, BarChart3, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Bot, Smartphone, Megaphone, BarChart3, TrendingUp } from "lucide-react";
 
 export function ProcessSteps() {
   const steps = [
@@ -36,7 +36,7 @@ export function ProcessSteps() {
   ];
 
   return (
-    <section className="py-32 bg-[#020817] relative overflow-hidden border-t border-white/5">
+    <section id="features" className="py-32 bg-[#020817] relative overflow-hidden border-t border-white/5">
       {/* Connecting Line Background - Vertical */}
       <div className="absolute left-1/2 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-emerald-500/20 to-transparent -translate-x-1/2 hidden lg:block"></div>
 

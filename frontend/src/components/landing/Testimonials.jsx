@@ -1,10 +1,10 @@
 import React from 'react';
-import { Star, Play } from "lucide-react";
+import { Star } from "lucide-react";
 import { MOCK_TESTIMONIALS } from '../../lib/mock';
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="py-24 bg-[#0f172a] relative overflow-hidden">
+    <section id="results" className="py-24 bg-[#0f172a] relative overflow-hidden">
       {/* Background Effects - Multi-color mesh */}
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-purple-500/10 rounded-full blur-[120px] -z-10 mix-blend-screen"></div>
       <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-emerald-500/10 rounded-full blur-[120px] -z-10 mix-blend-screen"></div>
