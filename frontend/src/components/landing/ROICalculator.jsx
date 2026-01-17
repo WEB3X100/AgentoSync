@@ -9,12 +9,9 @@ export function ROICalculator() {
   const [commission, setCommission] = useState(MOCK_ROI_DATA.commissionPerDeal);
 
   const leadsContactedBase = Math.floor(leads * 0.33);
-  const leadsContactedAI = Math.floor(leads * 0.89);
+  const leadsContactedAI = Math.floor(leads * 0.60);
 
-  const annualRevenueBase = leads * 12 * 0.015 * commission;
-  const annualRevenueAI = leads * 12 * 0.045 * commission;
-
-  const additionalRevenue = annualRevenueAI - annualRevenueBase;
+  const additionalRevenue = (leadsContactedAI - leadsContactedBase) * commission * 12;
 
   return (
     <section className="py-24 bg-[#0B1121] relative overflow-hidden">
@@ -69,7 +66,7 @@ export function ROICalculator() {
                 <span className="font-bold text-white text-2xl">{leadsContactedBase} <span className="text-sm font-normal text-slate-500">leads/mo</span></span>
               </div>
               <div className="p-4 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-                <span className="text-sm text-emerald-400 font-bold block mb-2 uppercase tracking-wide">With AgentoSync (89%)</span>
+                <span className="text-sm text-emerald-400 font-bold block mb-2 uppercase tracking-wide">With AgentoSync (60%)</span>
                 <span className="font-bold text-emerald-400 text-2xl">{leadsContactedAI} <span className="text-sm font-normal text-emerald-600/60">leads/mo</span></span>
               </div>
             </div>
@@ -81,13 +78,13 @@ export function ROICalculator() {
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none mix-blend-screen"></div>
 
             <CardHeader className="text-center pb-2 pt-12 relative z-10">
-              <CardTitle className="text-xl font-medium text-emerald-200 uppercase tracking-widest text-sm">Additional Annual Revenue</CardTitle>
+              <CardTitle className="text-xl font-medium text-emerald-200 uppercase tracking-widest text-sm">Annual Revenue You're Losing</CardTitle>
             </CardHeader>
             <CardContent className="text-center pb-12 relative z-10 px-8">
               <div className="text-6xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-200 mb-6 tracking-tight drop-shadow-2xl">
                 +${additionalRevenue.toLocaleString()}
               </div>
-              <p className="text-sm text-emerald-200/60 mb-10 italic max-w-xs mx-auto">*Based on conservative 3X boost in contact rates and standard conversion metrics</p>
+              <p className="text-sm text-emerald-200/60 mb-10 italic max-w-xs mx-auto">*Based on the difference in leads contacted without vs. with AgentoSync</p>
 
               <a href="#demo" className="inline-flex items-center justify-center bg-white text-emerald-950 hover:bg-emerald-50 hover:scale-105 active:scale-95 font-bold px-8 py-5 rounded-full transition-all duration-300 w-full md:w-auto shadow-[0_0_20px_-5px_rgba(255,255,255,0.3)]">
                 Capture This Revenue <ArrowRight className="ml-2 w-5 h-5" />
