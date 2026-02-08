@@ -29,12 +29,12 @@ export function Header() {
           <span className="text-xl font-bold text-white tracking-tight">AgentoSync</span>
         </div>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav - Matching Figma */}
         <nav className="hidden md:flex items-center gap-8">
-          {['Features', 'How it Works', 'Results', 'FAQ'].map((item) => (
-            <a 
+          {['Solutions', 'Process', 'Live Talk', 'Features', 'Testimonials'].map((item) => (
+            <a
                 key={item}
-                href={`#${item.toLowerCase().replace(/\s/g, '-')}`} 
+                href={`#${item.toLowerCase().replace(/\s/g, '-')}`}
                 className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
             >
                 {item}
@@ -42,10 +42,10 @@ export function Header() {
           ))}
         </nav>
 
-        {/* CTA Buttons */}
+        {/* CTA Buttons - Matching Figma */}
         <div className="hidden md:flex items-center gap-4">
-          <a href="#demo" className="bg-white text-[#020817] hover:bg-emerald-50 text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg">
-            Book Demo
+          <a href="#demo" className="bg-white text-[#020817] hover:bg-gray-100 text-sm font-semibold px-6 py-2.5 rounded-lg transition-all duration-200">
+            Request a demo
           </a>
         </div>
 
@@ -59,13 +59,13 @@ export function Header() {
             </SheetTrigger>
             <SheetContent className="bg-[#020817] border-white/10 text-white">
               <div className="flex flex-col gap-6 mt-8">
-                {['Features', 'How it Works', 'Results', 'FAQ'].map((item) => (
+                {['Solutions', 'Process', 'Live Talk', 'Features', 'Testimonials'].map((item) => (
                     <a key={item} href={`#${item.toLowerCase().replace(/\s/g, '-')}`} className="text-lg font-medium text-slate-300 hover:text-white">
                         {item}
                     </a>
                 ))}
                 <hr className="border-white/10" />
-                <Button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold">Book Free Demo</Button>
+                <Button className="w-full bg-white hover:bg-gray-100 text-[#020817] font-semibold">Request a demo</Button>
               </div>
             </SheetContent>
           </Sheet>

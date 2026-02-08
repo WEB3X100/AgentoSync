@@ -1,85 +1,90 @@
-import React from 'react';
-import { ArrowRight, Bot, FileText, Video } from "lucide-react";
+import React, { useState } from 'react';
+import { Plus, Minus } from "lucide-react";
 
 export function Features() {
+  const [openIndex, setOpenIndex] = useState(0);
+
   const features = [
     {
-      icon: Bot,
-      title: "AI Voice Lead Converter",
-      headline: "AI Calls Your Leads Until They Pick Up",
-      desc: "We build a custom Voice AI agent for your agency that calls new leads 3-5 times across 48 hours. Handles objections, answers questions about your listings, and books appointments.",
-      stat: "47% contact rate (industry avg: 23%)",
-      img: "https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?auto=format&fit=crop&q=80&w=800",
-      link: "#demo"
+      title: "Natural Conversations",
+      description: "Advanced natural language processing ensures human-like interactions that customers actually enjoy."
     },
     {
-      icon: FileText,
-      title: "AI Brochure Generator",
-      headline: "Send Perfect Property Brochures in 10s",
-      desc: "Upload listing photos. Our AI generates professional brochures with market comps, neighborhood data, financing options, and your branding. Automatically sent to every lead.",
-      stat: "Listings with brochures get 3.2X more inquiries",
-      img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800",
-      link: "#demo"
+      title: "Multi-Language Support",
+      description: "Serve customers in multiple languages with native-sounding AI voice agents for global reach."
     },
     {
-      icon: Video,
-      title: "AI Video Creator",
-      headline: "Create Listing Videos Without Filming",
-      desc: "Our AI turns your listing photos into engaging video walkthroughs with professional voiceover, music, and property highlights. Share on social, email, or SMS in minutes.",
-      stat: "Video listings sell 68% faster",
-      img: "https://images.unsplash.com/photo-1616092017315-e54c88662814?auto=format&fit=crop&q=80&w=800",
-      link: "#demo"
+      title: "Smart Call Routing",
+      description: "Intelligent routing system directs calls to the right department or escalates to human agents when needed."
+    },
+    {
+      title: "CRM Sync",
+      description: "Seamlessly integrates with your existing CRM systems to keep all customer data synchronized."
+    },
+    {
+      title: "Voice Customization",
+      description: "Choose from multiple voice options and customize personality to match your brand identity."
+    },
+    {
+      title: "Call Recording & Transcription",
+      description: "Every call is recorded and transcribed for quality assurance, training, and compliance purposes."
     }
   ];
 
+  const toggleAccordion = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
-    <section id="features" className="py-24 bg-slate-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="text-emerald-600 font-bold tracking-wider text-sm uppercase mb-3 block">The Solution</span>
-          <h2 className="text-3xl md:text-5xl font-bold text-slate-900">Your Custom AI System <br/> Implemented In 7 Days</h2>
+    <section id="features" className="py-24 bg-[#0a0f1e] relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px] -z-10"></div>
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Enterprise Features, Simple Setup</h2>
         </div>
 
-        <div className="flex flex-col gap-24">
-          {features.map((feature, idx) => (
-            <div key={idx} className={`flex flex-col lg:flex-row gap-16 items-center ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
-              <div className="flex-1 space-y-8">
-                <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-700 mb-2 shadow-sm">
-                  <feature.icon size={32} />
-                </div>
-                <h3 className="text-3xl font-bold text-slate-900">{feature.headline}</h3>
-                <p className="text-lg text-slate-600 leading-relaxed">{feature.desc}</p>
-                
-                <div className="bg-white border-l-4 border-emerald-500 p-6 rounded-r-xl shadow-sm">
-                  <p className="font-semibold text-slate-800 text-lg">Proof Point: <span className="text-emerald-700 font-bold">{feature.stat}</span></p>
-                </div>
-                
-                <a href={feature.link} className="inline-flex items-center text-emerald-700 font-bold text-lg hover:text-emerald-800 group">
-                  Learn More <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                </a>
-              </div>
-              
-              <div className="flex-1 w-full">
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 aspect-[4/3] group">
-                  <div className="absolute inset-0 bg-emerald-900/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                  <img src={feature.img} alt={feature.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
-                  
-                  {/* Floating UI Element Mock */}
-                  <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-xl shadow-lg z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                     <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600">
-                            <feature.icon size={24} />
-                        </div>
-                        <div>
-                            <div className="font-bold text-slate-900">{feature.title}</div>
-                            <div className="text-sm text-emerald-600 font-medium">Status: Active & Converting</div>
-                        </div>
-                     </div>
-                  </div>
-                </div>
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
+          {/* Robot Image */}
+          <div className="order-2 lg:order-1">
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-blue-600/20 to-cyan-600/20 backdrop-blur-xl border border-white/10 p-8 aspect-square flex items-center justify-center">
+              {/* Placeholder for robot image */}
+              <div className="w-full h-full bg-slate-800/30 rounded-2xl flex items-center justify-center">
+                <svg className="w-48 h-48 text-cyan-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Accordion List */}
+          <div className="order-1 lg:order-2 space-y-3">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="bg-[#0f172a]/80 backdrop-blur-xl border border-slate-700/50 rounded-xl overflow-hidden hover:border-slate-600/50 transition-all duration-300"
+              >
+                <button
+                  onClick={() => toggleAccordion(index)}
+                  className="w-full px-6 py-5 flex items-center justify-between text-left"
+                >
+                  <span className="text-white font-semibold text-lg">{feature.title}</span>
+                  {openIndex === index ? (
+                    <Minus className="w-6 h-6 text-cyan-400 flex-shrink-0" />
+                  ) : (
+                    <Plus className="w-6 h-6 text-slate-400 flex-shrink-0" />
+                  )}
+                </button>
+                {openIndex === index && (
+                  <div className="px-6 pb-5 pt-0">
+                    <p className="text-slate-300 leading-relaxed">{feature.description}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

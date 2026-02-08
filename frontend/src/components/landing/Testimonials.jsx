@@ -1,59 +1,124 @@
-import React from 'react';
-import { Star } from "lucide-react";
-import { MOCK_TESTIMONIALS } from '../../lib/mock';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function Testimonials() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const testimonials = [
+    {
+      id: 1,
+      quote: "Our after-hours emergency line is covered 24/7 now. The AI knows when to escalate urgent calls vs. handling routine requests. Peace of mind for $299/month.",
+      author: "Tom Chen",
+      role: "HVAC Service Owner",
+      company: "Logoipsum"
+    },
+    {
+      id: 2,
+      quote: "The AI handles all our initial customer inquiries perfectly. It's like having a full-time receptionist that never takes a break or makes mistakes.",
+      author: "Sarah Johnson",
+      role: "Operations Manager",
+      company: "TechCorp"
+    },
+    {
+      id: 3,
+      quote: "We've seen a 90% reduction in missed calls since implementing Agentosync. Our customer satisfaction scores have never been higher.",
+      author: "Mike Rodriguez",
+      role: "CEO",
+      company: "ServicePro"
+    }
+  ];
+
+  const nextTestimonial = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+  };
+
+  const prevTestimonial = () => {
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length);
+  };
+
   return (
-    <section id="results" className="py-24 bg-[#0f172a] relative overflow-hidden">
-      {/* Background Effects - Multi-color mesh */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-purple-500/10 rounded-full blur-[120px] -z-10 mix-blend-screen"></div>
-      <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-emerald-500/10 rounded-full blur-[120px] -z-10 mix-blend-screen"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[100px] -z-10 mix-blend-screen"></div>
+    <section id="testimonials" className="py-24 bg-[#0a0f1e] relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px] -z-10"></div>
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 font-bold tracking-wider text-sm uppercase mb-6 backdrop-blur-sm">
-            Proven Results
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-100 to-emerald-100 mb-6 leading-tight">
-            Real Agencies, Real Results
-          </h2>
-          <p className="text-xl text-slate-400">See how top producing teams are automating their follow-up.</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">What Our Client Says</h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {MOCK_TESTIMONIALS.map((testimonial) => (
-            <div key={testimonial.id} className="bg-slate-900/40 backdrop-blur-xl rounded-2xl p-6 border border-white/5 flex flex-col h-full hover:bg-slate-800/60 hover:border-purple-500/30 hover:shadow-2xl hover:shadow-purple-900/20 hover:-translate-y-2 transition-all duration-300 group">
-              {/* Media Header */}
-              <div className="relative mb-6 rounded-xl overflow-hidden aspect-video bg-slate-800/50 border border-white/5 shadow-inner">
-                <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div className="max-w-4xl mx-auto relative">
+          {/* Navigation Arrows */}
+          <button
+            onClick={prevTestimonial}
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 flex items-center justify-center transition-all duration-200 z-10 hidden lg:flex"
+          >
+            <ChevronLeft className="w-6 h-6 text-white" />
+          </button>
+
+          <button
+            onClick={nextTestimonial}
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 flex items-center justify-center transition-all duration-200 z-10 hidden lg:flex"
+          >
+            <ChevronRight className="w-6 h-6 text-white" />
+          </button>
+
+          {/* Testimonial Card */}
+          <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-12 shadow-2xl">
+            <blockquote className="text-xl md:text-2xl text-slate-200 leading-relaxed mb-8">
+              "{testimonials[currentIndex].quote}"
+            </blockquote>
+
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-slate-700/50 rounded-full flex items-center justify-center">
+                  <svg className="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <div className="text-white font-bold text-lg">{testimonials[currentIndex].author},</div>
+                  <div className="text-slate-400">{testimonials[currentIndex].role}</div>
+                </div>
               </div>
 
-              {/* Content */}
-              <div className="flex-1 flex flex-col">
-                <div className="flex items-center gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={18} className="fill-purple-400 text-purple-400 drop-shadow-[0_0_8px_rgba(192,132,252,0.5)]" />
-                  ))}
-                </div>
-
-                <blockquote className="text-lg font-medium text-slate-200 mb-6 flex-1 leading-relaxed">
-                  "{testimonial.quote}"
-                </blockquote>
-
-                <div className="border-t border-white/5 pt-6 mt-auto">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="font-bold text-white text-lg">{testimonial.name}</div>
-                    <img src={testimonial.avatar || `https://ui-avatars.com/api/?name=${testimonial.name}&background=random`} alt={testimonial.name} className="w-8 h-8 rounded-full ring-2 ring-purple-500/20" />
-                  </div>
-                  <div className="text-sm text-slate-400 mb-4">{testimonial.role}, {testimonial.agency}</div>
-                  <div className="inline-block bg-gradient-to-r from-emerald-500/10 to-emerald-500/5 text-emerald-400 text-sm font-bold px-4 py-2 rounded-lg border border-emerald-500/20 shadow-[0_0_15px_-3px_rgba(16,185,129,0.1)]">
-                    {testimonial.metric}
-                  </div>
-                </div>
+              <div className="flex items-center gap-3">
+                <svg className="w-8 h-8 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                </svg>
+                <span className="text-white font-medium">{testimonials[currentIndex].company}</span>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Dots Indicator */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  index === currentIndex ? 'bg-cyan-400 w-8' : 'bg-slate-600'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Mobile Navigation */}
+          <div className="flex lg:hidden items-center justify-center gap-4 mt-8">
+            <button
+              onClick={prevTestimonial}
+              className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 flex items-center justify-center"
+            >
+              <ChevronLeft className="w-6 h-6 text-white" />
+            </button>
+            <button
+              onClick={nextTestimonial}
+              className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 flex items-center justify-center"
+            >
+              <ChevronRight className="w-6 h-6 text-white" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
